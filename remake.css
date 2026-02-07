@@ -1,0 +1,334 @@
+*{box-sizing: border-box;}
+body {
+	margin: 0;
+	padding: 30px;
+	background: #000000;
+	font-family: "Times New Roman", serif;
+	color:#333;
+}
+.page-nav {
+	position: sticky;
+	top: 10px;
+	z-index: 10;
+	max-width: 1200px;
+	margin: 0 auto 20px;
+	padding: 10px 20px;
+	background-color: rgba(253, 250, 244, 0.95);
+	border-left: 6px solid #1f4e79;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.page-nav a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #991C1C;
+}
+
+.page-nav a:hover {
+    color: #c9a227;
+}
+
+/* PAPER */
+.paper {
+    max-width: 1200px;
+    margin: auto;
+    background-color: #fdfaf4;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+.paper-header {
+    text-align: center;
+    position: relative;
+    border-bottom: 3px double #1f4e79;
+    padding-bottom: 20px;
+}
+
+.paper-header h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    color: #1f4e79;
+}
+.paper-header h2 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #002248;
+}
+
+
+.slogan {
+    font-style: italic;
+}
+
+/* BADGE */
+.badge {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background-color: #c9a227;
+    color: white;
+    padding: 8px 15px;
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* META */
+.paper-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+/* CONTENT */
+.content {
+    display: grid;
+    grid-template-columns: minmax(300px,1fr)
+     minmax(340px,1.1fr) minmax(300px,1fr);
+    gap: 32px;
+    padding: 20px;
+}
+
+/* COLUMN */
+.column {
+    position: relative;
+}
+
+.column::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, #ccc, transparent);
+}
+
+/* ARTICLE */
+.article {
+    margin-bottom: 30px;
+}
+
+.article h2 {
+    position: relative;
+    font-size: 20px;
+    color: #1f4e79;
+    background: linear-gradient(90deg, rgba(217, 195, 154, 1), rgba(217, 195, 154, 0));;
+    border-left: 5px solid #6e1c0d;
+    padding-left: 10px;
+    text-transform: uppercase;
+}
+/* DROPCAP */
+.dropcap::first-letter {
+    font-size: 48px;
+    font-weight: bold;
+    float: left;
+    margin-right: 8px;
+    color: #1f4e79;
+}
+
+/* FEATURED */
+.featured {
+    background: #D9C39A;
+    padding: 20px;
+    
+}
+
+/* QUOTE */
+.quote-box {
+    text-align: center;
+    font-style: italic;
+    background-color: #f7f2e8;
+    padding: 20px;
+    border-left: 5px solid #c9a227;
+}
+
+/* LIST */
+.list {
+    list-style: none;
+    padding: 0;
+}
+
+.list li {
+    padding: 6px 0;
+    border-bottom: 1px dashed #aaa;
+}
+
+/* NOTE */
+.note {
+    font-size: 14px;
+    font-style: italic;
+    color: #666;
+}
+
+/* FOOTER */
+.paper-footer {
+    border-top: 3px double #1f4e79;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 15px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .content {
+        grid-template-columns: 1fr 1fr;
+    }
+@media (max-width: 700px) {
+    .content{
+        grid-template-columns: 1fr;
+    }
+}    
+    .column::before {
+        display: none;
+    }
+}
+
+/*DROP-DOWN*/
+.smooth .content {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+}
+.smooth[open] .content {
+    max-height: 2000px;
+}
+
+/*SECTION*/
+.timeline-section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 16px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1f4e79;
+    font-size: 28px;
+}
+
+/*TIMELINE*/
+.timeline-section input[type="radio"]{
+    display: none;
+}
+.timeline {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+.timeline label {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #e3eaf1;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.8s;
+    white-space: nowrap;
+}
+.timeline label:hover{
+    background: #1f4e79;
+    color: #fff;
+}
+
+#t1:checked ~ .timeline label[for="t1"],
+#t2:checked ~ .timeline label[for="t2"],
+#t3:checked ~ .timeline label[for="t3"] {
+    background: #1f4e79;
+    color: #fff;
+}
+
+#c1:checked ~ .timeline label[for="c1"],
+#c2:checked ~ .timeline label[for="c2"],
+#c3:checked ~ .timeline label[for="c3"],
+#c4:checked ~ .timeline label[for="c4"],
+#c5:checked ~ .timeline label[for="c5"] {
+    background: #1f4e79;
+    color: #fff;
+}
+.gallery{
+    max-width: 900px;
+    margin: auto;
+}
+.images{
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap:16px;
+}
+
+#t1:checked~.gallery .t1,
+#t2:checked~.gallery .t2,
+#t3:checked~.gallery .t3{
+    display: grid;
+}
+.images img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.8s ease;
+}
+.images img:hover,
+.images video:hover {
+    transform: scale(1.05);
+}
+
+.club-panel {
+    display: none;
+    grid-template-columns: none;
+    gap
+}
+
+#c1:checked~.gallery .c1,
+#c2:checked~.gallery .c2,
+#c3:checked~.gallery .c3,
+#c4:checked~.gallery .c4,
+#c5:checked~.gallery .c5{
+    display: block; 
+}
+.club-panel iframe {
+    width: 100%;
+    height: 90vh;
+    border-left: none;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    background: #fff;
+}
+.club-frame {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.12),
+                inset 0 0 0 1px #e6ecf2;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease;
+}
+.club-frame-header {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #f3f7fb, #e6eef6);
+    border-bottom: 1px solid #dde5ee;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.club-frame-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #1f4e79;
+}
+.club-badge {
+    background: #1f4e79;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
